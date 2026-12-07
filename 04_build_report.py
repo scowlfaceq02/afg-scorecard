@@ -79,6 +79,40 @@ def afg_date(d, with_year=False):
     return f"{s}, {d.year}" if with_year else s
 
 
+# ---------- vig removal (sportsbook odds -> vig-free probability) ----------
+def american_to_raw_prob(odds: int) -> float:
+    if odds < 0:
+        return abs(odds) / (abs(odds) + 100)
+    return 100 / (odds + 100)
+
+
+def vig_free_two_way(odds_a: int, odds_b: int) -> tuple:
+    p_a, p_b = american_to_raw_prob(odds_a), american_to_raw_prob(odds_b)
+    total = p_a + p_b
+    return p_a / total, p_b / total
+
+
+def vig_free_multi_way(odds_dict: dict) -> dict:
+    raw = {k: american_to_raw_prob(v) for k, v in odds_dict.items()}
+    total = sum(raw.values())
+    return {k: v / total for k, v in raw.items()}
+
+
+def apply_vig_removal(df: pd.DataFrame) -> pd.DataFrame:
+    """Adds vig_free_prob when sportsbook_odds_a/_b columns are present; no-op otherwise."""
+    if "sportsbook_odds_a" not in df.columns or "sportsbook_odds_b" not in df.columns:
+        return df
+    def row_vig_free(row):
+        try:
+            p_a, _ = vig_free_two_way(int(row["sportsbook_odds_a"]), int(row["sportsbook_odds_b"]))
+            return round(p_a, 4)
+        except (ValueError, TypeError):
+            return float("nan")
+    df = df.copy()
+    df["vig_free_prob"] = df.apply(row_vig_free, axis=1)
+    return df
+
+
 # ---------- input loading & validation ----------
 
 def require_approved_files():
@@ -101,6 +135,7 @@ def load_predictions():
         raise ValueError(f"{PREDICTIONS_PATH} is missing required columns: {missing_cols}")
 
     df["edge_score"] = df["afg_probability"] - df["kalshi_price"]
+    df = apply_vig_removal(df)
     # Rank by absolute edge; ties broken by conviction tier (HIGH > MEDIUM >
     # SPECULATIVE), then by CSV order. mergesort keeps the order stable.
     tier = {"HIGH": 0, "MEDIUM": 1, "SPECULATIVE": 2}
@@ -838,7 +873,7 @@ def build_docx(df, sections, contrarian_rows, report_date, output_path):
     # user records the screened/excluded counts in the narrative; fall back to published count
     add_section_heading(doc, "Executive Dashboard")
     add_dashboard_table(doc, [
-        ("Markets screened", sections.get("Markets Screened", "25 (5 categories × 5)")),
+        ("Markets screened", sections.get("Markets Screened", "25")),
         ("Markets excluded for data quality", 25 - n_published),
         ("Actionable calls (open ≥ 3pp, hold ≥ 2pp, reopen ≥ 4pp)", n_actionable),
         ("HIGH conviction calls", n_high),
@@ -991,7 +1026,7 @@ def build_substack_post(df, sections, report_date, output_path):
       - TOP 3 CALLS, market name + direction ONLY (no edge score, no rationale)
     Edge scores, conviction tiers and reasoning stay in the paid report.
     """
-    top3 = df[df["recommendation"].str.upper().str.contains("BUY", na=False)].head(3)
+    top3 = df.head(3)
     lead = top3.iloc[0]
 
     # Title is authored per cycle in the narrative under "## Substack Title".
