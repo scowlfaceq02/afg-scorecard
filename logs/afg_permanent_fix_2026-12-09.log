@@ -1,0 +1,41 @@
+Working in C:\Users\qwhit\AFG  (backups end in .bak_20261209_102320)
+
+1. Corrected December 9th files
+   wrote data/approved_predictions.csv
+   wrote data/approved_narrative.md
+   wrote log_prices.py
+
+2. Burrow (KXNFLMVP-27-JBUR)
+   deleted 1 BUY YES row(s) logged December 9th
+   2 earlier BUY NO row(s) restored to closed (November 20th)
+
+3. Date repair
+  date repair: published_date filled on 45 row(s); early-settlement date set on 1 row(s)
+
+4. run_cycle.py
+   patched: date repair now runs before steps 2, 6 and 7
+
+5. Contract codes
+   42 of 45 codes confirmed or unchecked; not found: ['KXTRUMPADMINLEAVE-26DEC31-SCHE', 'KXIMPEACH-27OCT01', 'KXIMPEACH-27AUG01']
+     Cheung candidate: KXTRUMPADMINLEAVE-26JUN-SCHE | Will Steven Cheung be out as White House Communications Director before 2027? | Steven Cheung | close 2027-01-01
+     KXIMPEACH market: KXIMPEACH-27-AUG01 | Will the President be impeached before Aug 1, 2027? | Before Aug 1, 2027 | close 2027-08-01
+     KXIMPEACH market: KXIMPEACH-27-JUN01 | Will the President be impeached before Jun 1, 2027? | Before Jun 1, 2027 | close 2027-06-01
+     KXIMPEACH market: KXIMPEACH-27-MAY01 | Will the President be impeached before May 1, 2027? | Before May 1, 2027 | close 2027-05-01
+     KXIMPEACH market: KXIMPEACH-27-APR01 | Will the President be impeached before Apr 1, 2027? | Before Apr 1, 2027 | close 2027-04-01
+     KXIMPEACH market: KXIMPEACH-27-OCT01 | Will the President be impeached before Oct 1, 2027? | Before Oct 1, 2027 | close 2027-10-01
+     KXIMPEACH market: KXIMPEACH-27-JUL01 | Will the President be impeached before Jul 1, 2027? | Before Jul 1, 2027 | close 2027-07-01
+     KXIMPEACH market: KXIMPEACH-27-FEB01 | Will the President be impeached before Feb 1, 2027? | Before Feb 1, 2027 | close 2027-02-01
+     KXIMPEACH market: KXIMPEACH-27-MAR01 | Will the President be impeached before Mar 1, 2027? | Before Mar 1, 2027 | close 2027-03-01
+     KXIMPEACH market: KXIMPEACH-28-JAN01 | Will the President be impeached before Jan 1, 2028? | Before Jan 1, 2028 | close 2028-01-01
+     KXIMPEACH market: KXIMPEACH-27-JAN01 | Will the President be impeached before Jan 1, 2027? | Before Jan 1, 2027 | close 2027-01-01
+     KXIMPEACH market: KXIMPEACH-29-JAN20 | Will the President be impeached before Jan 20, 2029? | Before Jan 20, 2029 | close 2029-01-20
+   corrected KXTRUMPADMINLEAVE-26DEC31-SCHE -> KXTRUMPADMINLEAVE-26JUN-SCHE
+   corrected KXIMPEACH-27OCT01 -> KXIMPEACH-27-OCT01
+   corrected KXIMPEACH-27AUG01 -> KXIMPEACH-27-AUG01
+
+6. verify_afg.py
+==============================================================
+AFG PRE-PUBLICATION INTEGRITY CHECK � 2026-12-09
+==============================================================
+
+CHECK 1: Database connectivity and schema

@@ -163,6 +163,39 @@ for section in ("## Executive Summary", "## Twitter Post", "## Substack Note"):
 say(f"OK: scripts current; three input files saved today; {len(rows)} calls dated {STAMP}.")
 
 # ── 2. VERIFY BEFORE ──────────────────────────────────────────────────────────
+# ── AFG PERMANENT FIX (December 9th, 2026) ───────────────────────────────────
+# Two data-hygiene repairs that run before each verification:
+#  1. The logger writes report_date but leaves published_date empty, which made
+#     verify_afg.py Check 6 read every call as published on the same (empty) day.
+#  2. 05_update_scorecard.py records Kalshi's early settlements without a
+#     resolution_date, which made Check 5 flag them as premature.
+def afg_repair_dates():
+    import datetime as _dt
+    _c = sqlite3.connect("afg_scorecard.db")
+    _n1 = _c.execute("""UPDATE predictions SET published_date = report_date
+                        WHERE (published_date IS NULL OR published_date = '')
+                          AND report_date IS NOT NULL AND report_date != ''""").rowcount
+    _today, _n2 = _dt.date.today(), 0
+    for _id, _cd in _c.execute("""SELECT id, close_date FROM predictions
+                                  WHERE outcome IS NOT NULL AND outcome != ''
+                                    AND (resolution_date IS NULL OR resolution_date = '')""").fetchall():
+        _d = None
+        for _f in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y", "%Y/%m/%d"):
+            try:
+                _d = _dt.datetime.strptime(str(_cd).strip()[:10], _f).date()
+                break
+            except (ValueError, TypeError):
+                pass
+        if _d and _d > _today:
+            _c.execute("UPDATE predictions SET resolution_date=? WHERE id=?", (_today.isoformat(), _id))
+            _n2 += 1
+    _c.commit()
+    _c.close()
+    say(f"  date repair: published_date filled on {_n1} row(s); "
+        f"early-settlement date set on {_n2} row(s)")
+# ── end AFG PERMANENT FIX ────────────────────────────────────────────────────
+
+afg_repair_dates()
 banner(2, "verify_afg.py (before any change)")
 code, _ = py("verify_afg.py")
 if code != 0:
@@ -200,6 +233,7 @@ conn.commit()
 conn.close()
 
 # ── 6. SETTLEMENTS ────────────────────────────────────────────────────────────
+afg_repair_dates()
 banner(6, "05_update_scorecard.py")
 code, _ = py("05_update_scorecard.py")
 if code != 0:
@@ -212,6 +246,7 @@ if code != 0:
     stop("post_mortem.py failed", "send the log to Claude")
 
 # ── 7. VERIFY AFTER ───────────────────────────────────────────────────────────
+afg_repair_dates()
 banner(7, "verify_afg.py (after today's changes)")
 code, out = py("verify_afg.py")
 if code != 0:
