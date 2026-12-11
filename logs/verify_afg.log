@@ -1604,3 +1604,63 @@
          27 positions scored independently — 17 Correct / 10 Incorrect / 63.0% accuracy | 14 closed before settlement (excluded)
   ✓ PASS  Every resolved outcome matches Kalshi (or a documented early resolution)
          41 resolved tickers matched against Kalshi
+
+2026-12-11 — 13/13 passed, 1 warnings
+  ✓ PASS  Database accessible with required tables
+         Tables found: predictions, sqlite_sequence, call_journal, post_mortem_done
+  ✓ PASS  All required columns present
+         25 columns verified
+  ✓ PASS  No open positions missing ticker or category
+         All open positions have ticker and category
+  ✓ PASS  All probabilities in valid range
+         150 probability pairs verified
+  ✓ PASS  No premature resolutions
+         48 resolved contracts validated
+  ✓ PASS  No same-date BUY YES + BUY NO conflicts per ticker
+         No contradictory same-day calls found
+  ✓ PASS  All resolved contracts have a final scorable call
+         43 resolved contracts, 4 with Bayesian updates (expected)
+  ⚠ WARN  Bayesian updates noted (not a problem)
+         4 tickers updated mid-cycle: KXBOND-30-CAL, KXBOND-30-JAC, KXDANCINGWITHTHESTARS-26DEC31-EFRE, KXDROUGHTLEVEL-26JULLD4-OR
+  ✓ PASS  No future-dated published calls
+         150 publication dates validated
+  ✓ PASS  No open calls at hard 0% or 100% AFG probability
+         102 open call probabilities checked
+  ✓ PASS  All resolved outcomes stored as 0 or 1
+         48 resolved outcomes validated as 0/1
+  ✓ PASS  No true duplicate resolved rows per ticker
+         4 tickers with Bayesian updates (legitimate) — no same-rec/same-date duplicates found
+  ✓ PASS  Independent scoring completed without errors
+         27 positions scored independently — 17 Correct / 10 Incorrect / 63.0% accuracy | 14 closed before settlement (excluded)
+  ✓ PASS  Every resolved outcome matches Kalshi (or a documented early resolution)
+         41 resolved tickers matched against Kalshi
+
+2026-12-11 — 13/13 passed, 1 warnings
+  ✓ PASS  Database accessible with required tables
+         Tables found: predictions, sqlite_sequence, call_journal, post_mortem_done
+  ✓ PASS  All required columns present
+         25 columns verified
+  ✓ PASS  No open positions missing ticker or category
+         All open positions have ticker and category
+  ✓ PASS  All probabilities in valid range
+         153 probability pairs verified
+  ✓ PASS  No premature resolutions
+         58 resolved contracts validated
+  ✓ PASS  No same-date BUY YES + BUY NO conflicts per ticker
+         No contradictory same-day calls found
+  ✓ PASS  All resolved contracts have a final scorable call
+         52 resolved contracts, 5 with Bayesian updates (expected)
+  ⚠ WARN  Bayesian updates noted (not a problem)
+         5 tickers updated mid-cycle: KXBOND-30-CAL, KXBOND-30-JAC, KXDANCINGWITHTHESTARS-26DEC31-EFRE, KXDROUGHTLEVEL-26JULLD4-OR, KXGAMEAWARDS-2026-GTA
+  ✓ PASS  No future-dated published calls
+         153 publication dates validated
+  ✓ PASS  No open calls at hard 0% or 100% AFG probability
+         95 open call probabilities checked
+  ✓ PASS  All resolved outcomes stored as 0 or 1
+         58 resolved outcomes validated as 0/1
+  ✓ PASS  No true duplicate resolved rows per ticker
+         5 tickers with Bayesian updates (legitimate) — no same-rec/same-date duplicates found
+  ✓ PASS  Independent scoring completed without errors
+         30 positions scored independently — 18 Correct / 12 Incorrect / 60.0% accuracy | 20 closed before settlement (excluded)
+  ✓ PASS  Every resolved outcome matches Kalshi (or a documented early resolution)
+         50 resolved tickers matched against Kalshi
